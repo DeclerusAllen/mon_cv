@@ -1,238 +1,183 @@
 import 'package:flutter/material.dart';
 
-void main(){
-  runApp(HomeScreen());
+void main() {
+  runApp(const MyApp());
 }
 
-class HomeScreen extends StatelessWidget {
+class MyApp extends StatelessWidget {
+  const MyApp();
 
   @override
-  Widget build(BuildContext context){
-    return MaterialApp(
+  Widget build(BuildContext context) {
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: Text("CV—Allen Declerus"),
-        ),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+      home: CVScreen(),
+    );
+  }
+}
 
-                // Informations
-                Text(
-                  "Allen Declerus",
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                SizedBox(height: 8),
-                Text(
-                  "Développeur logiciel junior",
-                  style: TextStyle(
-                    fontSize: 18,
-                    color: Colors.grey[700],
-                  ),
-                ),
-                SizedBox(height: 8),
-                Row(
-                  children: [
-                    Icon(Icons.location_on, color: Colors.blue),
-                    SizedBox(width: 8),
-                    Text("Haïti"),
-                  ],
-                ),
-                SizedBox(height: 32),
+class CVScreen extends StatelessWidget {
+  const CVScreen();
 
-                // Profil
-                Text(
-                  "Profil",
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                SizedBox(height: 12),
-                Text(
-                  "Professionnel motivé, tourné vers l'innovation et le travail collaboratif, avec l'ambition de générer un impact positif.",
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.grey[600],
-                    height: 1.5,
-                  ),
-                ),
-                SizedBox(height: 32),
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Mon CV"),
+        backgroundColor: Colors.blue,
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // En-tête
+              const Text(
+                "Allen Declerus",
+                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                "Développeur logiciel junior",
+                style: TextStyle(fontSize: 16, color: Colors.grey),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  const Icon(Icons.location_on, color: Colors.blue),
+                  const SizedBox(width: 8),
+                  const Text("Haïti"),
+                ],
+              ),
+              const SizedBox(height: 32),
 
-                // Compétences
-                Text(
-                  "Compétences",
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                SizedBox(height: 16),
-                Row(
-                  children: [
-                    Icon(Icons.check_circle, color: Colors.green),
-                    SizedBox(width: 12),
-                    Text("Flutter"),
-                  ],
-                ),
-                SizedBox(height: 12),
-                Row(
-                  children: [
-                    Icon(Icons.check_circle, color: Colors.green),
-                    SizedBox(width: 12),
-                    Text("Java / Spring Boot"),
-                  ],
-                ),
-                SizedBox(height: 12),
-                Row(
-                  children: [
-                    Icon(Icons.check_circle, color: Colors.green),
-                    SizedBox(width: 12),
-                    Text("Python"),
-                  ],
-                ),
-                SizedBox(height: 12),
-                Row(
-                  children: [
-                    Icon(Icons.check_circle, color: Colors.green),
-                    SizedBox(width: 12),
-                    Text("C#"),
-                  ],
-                ),
-                SizedBox(height: 12),
-                Row(
-                  children: [
-                    Icon(Icons.check_circle, color: Colors.green),
-                    SizedBox(width: 12),
-                    Text(".NET / API"),
-                  ],
-                ),
-                SizedBox(height: 12),
-                Row(
-                  children: [
-                    Icon(Icons.check_circle, color: Colors.green),
-                    SizedBox(width: 12),
-                    Text("MySQL"),
-                  ],
-                ),
-                SizedBox(height: 12),
-                Row(
-                  children: [
-                    Icon(Icons.check_circle, color: Colors.green),
-                    SizedBox(width: 12),
-                    Text("HTML / CSS"),
-                  ],
-                ),
-                SizedBox(height: 32),
+              // Section Profil
+              _buildSection("Profil"),
+              const Text(
+                "Professionnel motivé, tourné vers l'innovation et le travail collaboratif.",
+              ),
+              const SizedBox(height: 32),
 
-                // Expérience Professionnelle
-                Text(
-                  "Expérience Professionnelle",
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                SizedBox(height: 16),
-                Row(
-                  children: [
-                    Icon(Icons.work, color: Colors.blue),
-                    SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Développeur Junior (Stagiaire)",
-                            style: TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          Text(
-                            "Byte-Forge | 12/2024 – 09/2025",
-                            style: TextStyle(fontSize: 12, color: Colors.grey),
-                          ),
-                          Text(
-                            "Développement back-end en C# et ASP.NET.",
-                            style: TextStyle(fontSize: 14),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 32),
+              // Section Compétences
+              _buildSection("Compétences"),
+              _buildSkillItem("Flutter"),
+              _buildSkillItem("Java / Spring Boot"),
+              _buildSkillItem("Python"),
+              _buildSkillItem("C#"),
+              _buildSkillItem(".NET / API"),
+              _buildSkillItem("MySQL"),
+              _buildSkillItem("HTML / CSS"),
+              const SizedBox(height: 32),
 
-                // Éducation
-                Text(
-                  "Éducation",
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                SizedBox(height: 12),
-                Row(
-                  children: [
-                    Icon(Icons.school, color: Colors.orange),
-                    SizedBox(width: 12),
-                    Expanded(
-                      child: Text("Science Informatique – ESIH | 11/2022 – Présent"),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 32),
+              // Section Expérience
+              _buildSection("Expérience Professionnelle"),
+              _buildExperienceItem(
+                "Développeur Junior (Stagiaire)",
+                "Byte-Forge | 12/2024 – 09/2025",
+                "Développement back-end en C# et ASP.NET.",
+              ),
+              const SizedBox(height: 32),
 
-                // Projets
-                Text(
-                  "Projets",
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                SizedBox(height: 12),
-                Row(
-                  children: [
-                    Icon(Icons.lightbulb, color: Colors.amber),
-                    SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Agribot",
-                            style: TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          Text(
-                            "Avec l'équipe Crusaders - Détection de maladies des plantes via analyse des feuilles.",
-                            style: TextStyle(fontSize: 14),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 32),
+              // Section Éducation
+              _buildSection("Éducation"),
+              _buildEducationItem(
+                "Science Informatique – ESIH | 11/2022 – Présent",
+              ),
+              const SizedBox(height: 32),
 
-                // Bouton
-                ElevatedButton(
-                  onPressed: (){
-                    print("Contact envoyé");
-                  },
-                  child: Text("Contacter"),
-                ),
+              // Section Projets
+              _buildSection("Projets"),
+              _buildProjectItem(
+                "Agribot",
+                "Détection de maladies des plantes avec l'équipe Crusaders.",
+              ),
+              const SizedBox(height: 32),
 
-              ],
-            ),
+              // Bouton
+              ElevatedButton(
+                onPressed: () => print("Contact envoyé"),
+                child: const Text("Contacter"),
+              ),
+            ],
           ),
         ),
       ),
+    );
+  }
+
+  // Widget réutilisable pour les titres de section
+  Widget _buildSection(String title) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Text(
+        title,
+        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+      ),
+    );
+  }
+
+  // Widget réutilisable pour les compétences
+  Widget _buildSkillItem(String skill) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        children: [
+          const Icon(Icons.check_circle, color: Colors.green),
+          const SizedBox(width: 12),
+          Text(skill),
+        ],
+      ),
+    );
+  }
+
+  // Widget réutilisable pour l'expérience
+  Widget _buildExperienceItem(String title, String details, String description) {
+    return Row(
+      children: [
+        const Icon(Icons.work, color: Colors.blue),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+              Text(details, style: const TextStyle(fontSize: 12, color: Colors.grey)),
+              Text(description),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // Widget réutilisable pour l'éducation
+  Widget _buildEducationItem(String text) {
+    return Row(
+      children: [
+        const Icon(Icons.school, color: Colors.orange),
+        const SizedBox(width: 12),
+        Expanded(child: Text(text)),
+      ],
+    );
+  }
+
+  // Widget réutilisable pour les projets
+  Widget _buildProjectItem(String title, String description) {
+    return Row(
+      children: [
+        const Icon(Icons.lightbulb, color: Colors.amber),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+              Text(description),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
